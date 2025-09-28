@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File - NIDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📤 Upload Network Data</h1>
+        
+        <div class="card">
+            <h2>File Requirements</h2>
+            <ul>
+                <li>CSV or TXT format</li>
+                <li>Should contain network traffic features</li>
+                <li>First row should be headers (recommended)</li>
+                <li>Maximum file size: 16MB</li>
+                <li>Supported features: duration, protocol_type, service, flag, src_bytes, dst_bytes, etc.</li>
+            </ul>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <div class="file-upload">
+                    <input type="file" name="file" id="file" accept=".csv,.txt" required>
+                    <label for="file" class="file-label">Choose file...</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Analyze File</button>
+            </form>
+            
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="demo-option">
+            <h3>Don't have a data file?</h3>
+            <p>No problem! You can use our sample data generator to test the system:</p>
+            <a href="{{ url_for('demo') }}" class="btn btn-success">🚀 Use Sample Data</a>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to Home</a>
+    </div>
+
+    <script>
+        document.getElementById('file').addEventListener('change', function(e) {
+            const fileName = e.target.files[0].name;
+            document.querySelector('.file-label').textContent = fileName;
+        });
+    </script>
+</body>
+</html>

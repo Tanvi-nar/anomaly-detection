@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - NIDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Analysis Results</h1>
+        
+        <div class="results-summary">
+            <div class="stat-card">
+                <h3>Total Records</h3>
+                <p class="stat-number">{{ total_records }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Isolation Forest Anomalies</h3>
+                <p class="stat-number">{{ iso_anomalies }}</p>
+                <p class="stat-percentage">{{ (iso_anomalies/total_records*100)|round(1) }}%</p>
+            </div>
+            <div class="stat-card">
+                <h3>Autoencoder Anomalies</h3>
+                <p class="stat-number">{{ ae_anomalies }}</p>
+                <p class="stat-percentage">{{ (ae_anomalies/total_records*100)|round(1) }}%</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Detection Results Visualization</h2>
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Analysis Results" class="result-plot">
+        </div>
+
+        <div class="card">
+            <h2>Sample Data (First 20 records)</h2>
+            <div class="table-container">
+                {% for table in tables %}
+                    {{ table|safe }}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('download_results') }}" class="btn btn-primary">📥 Download Full Results (CSV)</a>
+            <a href="{{ url_for('upload_file') }}" class="btn btn-secondary">📤 Analyze Another File</a>
+            <a href="{{ url_for('demo') }}" class="btn btn-success">🚀 Run Another Demo</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to Home</a>
+        </div>
+
+        <div class="results-info">
+            <h3>About the Results</h3>
+            <p>The system uses two different machine learning models to detect anomalies:</p>
+            <ul>
+                <li><strong>Isolation Forest:</strong> Detects anomalies by isolating them from normal data points</li>
+                <li><strong>Autoencoder:</strong> Detects anomalies based on reconstruction error (how well it can recreate normal patterns)</li>
+            </ul>
+            <p>Results may vary between models due to their different detection approaches.</p>
+        </div>
+    </div>
+</body>
+</html>

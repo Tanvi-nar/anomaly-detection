@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Intrusion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Network Intrusion Detection System</h1>
+        <p class="subtitle">Detect malicious network traffic using Machine Learning</p>
+        
+        <div class="card">
+            <h2>Welcome to NIDS</h2>
+            <p>This system uses advanced machine learning models to detect anomalous network traffic:</p>
+            <ul>
+                <li>Isolation Forest algorithm for anomaly detection</li>
+                <li>Deep Learning Autoencoder for pattern recognition</li>
+                <li>Real-time analysis capabilities</li>
+                <li>Interactive visualization of results</li>
+            </ul>
+            
+            <div class="button-group">
+                <a href="{{ url_for('upload_file') }}" class="btn btn-primary">📤 Upload Network Data</a>
+                <a href="{{ url_for('demo') }}" class="btn btn-success">🚀 Run Demo with Sample Data</a>
+                <a href="/api/health" class="btn btn-secondary">🔍 API Status</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>📊 Upload CSV Files</h3>
+                <p>Analyze network traffic data in CSV format with standard network features</p>
+            </div>
+            <div class="feature">
+                <h3>🤖 Dual Model Analysis</h3>
+                <p>Get predictions from both Isolation Forest and Autoencoder models</p>
+            </div>
+            <div class="feature">
+                <h3>📈 Visual Results</h3>
+                <p>Interactive charts and detailed analysis reports</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Quick Start</h2>
+            <p>New to network intrusion detection? Try our demo with automatically generated sample data to see the system in action!</p>
+            <a href="{{ url_for('demo') }}" class="btn btn-demo">🎯 Try Live Demo</a>
+        </div>
+    </div>
+</body>
+</html>
